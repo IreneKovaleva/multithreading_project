@@ -3,7 +3,13 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from utils.text_generator import generate_io_test_data
 
-
+"""
+Reads the contents of a file and returns the total word count.
+Args:
+    filepath (str): The absolute or relative path to the text file.
+Returns:
+    int: Total number of words in the file, or 0 if an error occurs.
+"""
 def count_words_in_file(filepath: str) -> int:
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
@@ -11,7 +17,15 @@ def count_words_in_file(filepath: str) -> int:
     except Exception:
         return 0
 
-
+"""
+Recursively traverses a directory and counts words in all .txt files found.
+Can operate either sequentially or by submitting tasks to a ThreadPoolExecutor.
+Args:
+    path (str): The root directory to start the recursive search.
+    executor (ThreadPoolExecutor, optional): An optional executor for concurrent processing. Defaults to None.
+Returns:
+    int: The aggregate word count of all processed files.
+"""
 def recursive_search_and_count(path: str, executor: ThreadPoolExecutor = None) -> int:
     total_words = 0
     try:
@@ -38,7 +52,11 @@ def recursive_search_and_count(path: str, executor: ThreadPoolExecutor = None) -
 
     return total_words
 
-
+"""
+Orchestrates the execution of I/O-bound tasks, comparing sequential and multithreaded performance.
+Args:
+    workers (int): The number of threads to use for parallel execution.
+"""
 def io_bound_tasks(workers: int):
     root_dir = "temp_files"
     generate_io_test_data(root_dir)
