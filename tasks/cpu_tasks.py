@@ -1,4 +1,3 @@
-import os
 import random
 import time
 import math
@@ -81,6 +80,7 @@ def run_sequential(func, tasks):
     results = [func(task) for task in tasks]
     duration = time.perf_counter() - start
     print(f"--- Sequential {func.__name__} ---")
+    print(f"    Tasks {tasks}")
     print(f"    Tasks processed: {len(tasks)}")
     print(f"--- Sequential {func.__name__} total time: {duration:.4f} s ---")
     print("-" * 40)
@@ -106,6 +106,7 @@ def run_multiprocessed(func, tasks, workers=None):
     duration = time.perf_counter() - start
 
     print(f"--- Multiprocessed {func.__name__} ---")
+    print(f"    Tasks {tasks}")
     print(f"    Workers used: {num_workers}")
     print(f"    Tasks processed: {len(tasks)}")
     print(f"    Total time: {duration:.4f} s")
@@ -120,16 +121,17 @@ Args:
 """
 def cpu_bound_tasks(workers: int):
     # Monte Karlo
-    pi_tasks = [10**2, 10**4, 10**6, 10**9]
+    pi_tasks = [10**9, 10**9, 10**9, 10**9]
 
     run_sequential(calculate_pi_monte_carlo, pi_tasks)
     run_multiprocessed(calculate_pi_monte_carlo, pi_tasks, workers)
 
     # Factorization
     big_digits = [random.randint(10**14, 10**15) for _ in range(8)]
+    fixed_digits = [304576991137792, 658386204005483, 986965265517902, 471561100132453, 799582378559402, 113274922219200, 834079916792396, 858672783766912]
 
-    run_sequential(factorize_number, big_digits)
-    run_multiprocessed(factorize_number, big_digits,workers)
+    run_sequential(factorize_number, fixed_digits)
+    run_multiprocessed(factorize_number, fixed_digits,workers)
 
     # Primes in range
     prime_ranges = [tuple(sorted((random.randint(1, 500000), random.randint(500001, 1000000)))) for _ in range(4)]

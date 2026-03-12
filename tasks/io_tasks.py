@@ -1,6 +1,6 @@
 import os
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 from utils.text_generator import generate_io_test_data
 
 """
@@ -26,7 +26,7 @@ Args:
 Returns:
     int: The aggregate word count of all processed files.
 """
-def recursive_search_and_count(path: str, executor: ThreadPoolExecutor = None) -> int:
+def recursive_search_and_count(path: str, executor: ThreadPoolExecutor | ProcessPoolExecutor = None) -> int:
     total_words = 0
     try:
         entries = os.listdir(path)
@@ -79,4 +79,15 @@ def io_bound_tasks(workers: int):
     print(f"    Threads used: {workers}")
     print(f"    Total words counted multithreaded: {total_par}")
     print(f"    Total time: {duration_par:.4f} s")
+    print("-" * 40)
+
+    start_mp = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=workers) as executor:
+        total_par = recursive_search_and_count(root_dir, executor)
+    duration_mp = time.perf_counter() - start_mp
+
+    print(f"--- Multiprocessed Word Count ---")
+    print(f"    Workers (Processes) used: {workers}")
+    print(f"    Total words counted: {total_par}")
+    print(f"    Total time: {duration_mp:.4f} s")
     print("-" * 40)

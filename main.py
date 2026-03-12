@@ -7,7 +7,7 @@ if __name__ == "__main__":
     max_cores = os.cpu_count() or 4
     print(f"System logical cores: {max_cores}")
 
-    worker_options = [1, 4, max_cores, 32]
+    worker_options = [2, 4, max_cores, 32]
 
     for worker_qty in worker_options:
         print(f"\n{'=' * 25} TESTING WITH {worker_qty} WORKERS/THREADS {'=' * 25}")
